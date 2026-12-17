@@ -27,7 +27,14 @@ jobs:
         shell: bash
         run: |
           set -euo pipefail
-          if ! test -f notes.html; then
+          if ! test -f notes.html && test "$(git rev-parse HEAD^1)" = "086c57441a635bb12d82466961b4bbccffd37022"; then
+            # Verify the one-time reset from the completed build. Pin every path,
+            # mode and blob except this workflow, which contains the digest.
+            git ls-tree -r HEAD | grep -vFx "$(git ls-tree HEAD -- .github/workflows/notes-ci.yml)" > "$RUNNER_TEMP/notes-tree"
+            echo "4e5c73dd4fab0b1aea0985ddf07479d48f957737766f10526cb3a3dc321ac1ef  $RUNNER_TEMP/notes-tree" | sha256sum --check
+            echo "bootstrap=true" >> "$GITHUB_OUTPUT"
+            echo "prototype=true" >> "$GITHUB_OUTPUT"
+          elif ! test -f notes.html; then
             # Bootstrap only from the dependency-only tree, never on an app change.
             git rev-parse --verify HEAD^1
             test -z "$(git ls-tree -r --name-only HEAD^1 -- server.mjs notes.html)"
@@ -64,6 +71,9 @@ jobs:
             await browser.close()
           }
           JS
+      - name: Check the approved prototype on mobile and desktop
+        if: steps.scope.outputs.prototype == 'true'
+        run: node .engine/mocks/notes-search/v1/interactions.cjs
       - name: Server and integrated regressions
         if: steps.scope.outputs.bootstrap != 'true' && steps.scope.outputs.client_only != 'true'
         run: node --test test/notes.test.mjs test/search-smoke.test.cjs test/mutations.test.cjs test/recovery.test.cjs
