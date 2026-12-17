@@ -1,0 +1,587 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Notes</title>
+<style>
+:root {
+  --ink: #232338;
+  --muted: #606076;
+  --line: #dedee8;
+  --accent: #5144c4;
+  --light: #eeecff;
+  --danger: #a72639;
+}
+* { box-sizing: border-box; }
+html { scrollbar-gutter: stable; }
+body {
+  margin: 0;
+  color: var(--ink);
+  background: #f7f7fa;
+  font: 16px/1.5 system-ui, sans-serif;
+}
+main {
+  width: min(728px, 100% - 40px);
+  margin: clamp(32px, 9vh, 96px) auto 64px;
+}
+header, .heading, .tools, .bar, .row, .actions, .notice {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+}
+header, .bar, .notice { justify-content: space-between; }
+header { margin-bottom: 28px; }
+h1, h2, p, ul { margin: 0; }
+h1 {
+  font-size: 36px;
+  line-height: 1.15;
+  letter-spacing: -1.5px;
+}
+h2 { font-size: 22px; }
+svg {
+  width: 20px;
+  height: 20px;
+  flex: none;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.75;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+.logo { width: 43px; height: 46px; }
+button, input { color: inherit; font: inherit; }
+button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  min-height: 44px;
+  padding: 0 14px;
+  border: 0;
+  border-radius: 10px;
+  background: transparent;
+  cursor: pointer;
+  font-size: 15px;
+  font-weight: 600;
+}
+button:hover { color: var(--accent); background: var(--light); }
+button[aria-disabled="true"], button:disabled { cursor: wait; opacity: .75; }
+button.primary {
+  padding: 0 18px;
+  color: white;
+  background: var(--accent);
+  box-shadow: 0 2px 3px #2b236723;
+}
+button.primary:hover { background: #3f33a5; }
+button.danger { color: white; background: var(--danger); }
+button.danger:hover { background: #87182b; }
+button.icon {
+  width: 44px;
+  flex: none;
+  padding: 0;
+  color: var(--muted);
+}
+button.remove:hover { color: var(--danger); background: #fff0f1; }
+button:focus-visible, input:focus-visible {
+  outline: 3px solid var(--accent);
+  outline-offset: 3px;
+}
+.tools {
+  gap: 12px;
+  padding: 6px 8px 6px 18px;
+  color: var(--muted);
+  background: white;
+  border: 1px solid #9292aa;
+  border-radius: 14px;
+  box-shadow: 0 2px 4px #16134306;
+}
+.tools:focus-within { outline: 3px solid var(--accent); outline-offset: 2px; }
+.tools input {
+  width: 100%;
+  min-width: 0;
+  min-height: 44px;
+  border: 0;
+  outline: none;
+  color: var(--ink);
+  background: transparent;
+  font-size: 17px;
+}
+input::placeholder { color: #727284; }
+kbd {
+  display: grid;
+  place-items: center;
+  width: 26px;
+  height: 26px;
+  flex: none;
+  margin-right: 9px;
+  border: 1px solid var(--line);
+  border-radius: 6px;
+  background: #f7f7fa;
+  font: 14px monospace;
+}
+.bar { margin: 6px 2px 12px; gap: 4px; }
+.bar h2 { font-size: 17px; font-weight: 600; }
+#count { color: var(--muted); font-size: 14px; font-variant-numeric: tabular-nums; }
+.sheet {
+  background: white;
+  border: 1px solid var(--line);
+  border-radius: 18px;
+  box-shadow: 0 3px 6px #15123504, 0 12px 32px #15123504;
+}
+ul { list-style: none; padding: 0; }
+.row { min-height: 76px; padding: 12px 14px 12px 24px; gap: 16px; }
+.row + .row { border-top: 1px solid #e9e9f1; }
+.row > span { flex: 1; min-width: 0; overflow-wrap: anywhere; font-size: 17px; font-weight: 500; }
+.row > span, #confirm, .empty p { white-space: break-spaces; }
+.row .page { width: 26px; height: 30px; color: #6b62be; fill: #f1efff; stroke-width: 1.4; }
+mark { color: inherit; background: #ffe693; border-radius: 3px; }
+.empty { padding: 44px 24px; text-align: center; }
+.empty svg { width: 34px; height: 34px; margin-bottom: 12px; color: var(--accent); }
+.empty h2 { font-size: 20px; }
+.empty p, dialog p {
+  margin: 6px 0 16px;
+  color: var(--muted);
+  overflow-wrap: anywhere;
+}
+.empty button, .notice button { color: var(--accent); background: var(--light); }
+.notice {
+  /* Keep the results in place even when the Show all action appears. */
+  min-block-size: 44px;
+  margin-top: 6px;
+  gap: 8px;
+  color: #363364;
+  font-size: 15px;
+}
+.notice button { flex: none; }
+dialog {
+  width: min(424px, 100% - 32px);
+  padding: 26px;
+  border: 1px solid var(--line);
+  border-radius: 18px;
+  color: var(--ink);
+  box-shadow: 0 30px 80px #14132726;
+}
+dialog::backdrop { background: #16153360; }
+dialog label {
+  display: block;
+  margin: 18px 0 8px;
+  font-size: 14px;
+  font-weight: 600;
+}
+dialog input { width: 100%; padding: 12px; border: 1px solid #8686a1; border-radius: 10px; }
+.actions { flex-wrap: wrap; justify-content: flex-end; gap: 6px; margin-top: 12px; }
+#save { min-inline-size: min(11rem, 100%); }
+#warning {
+  margin-top: 10px;
+  min-block-size: 3lh;
+  color: var(--danger);
+  font-size: 15px;
+  overflow-wrap: anywhere;
+}
+.placeholder {
+  display: flex;
+  align-items: center;
+  gap: 18px;
+  height: 76px;
+  padding: 0 24px;
+}
+.placeholder + .placeholder { border-top: 1px solid var(--line); }
+.placeholder::before, .placeholder::after {
+  content: "";
+  width: 22px;
+  height: 28px;
+  border-radius: 5px;
+  background: #e9e8f2;
+}
+.placeholder::after { width: 40%; height: 14px; }
+.placeholder:nth-child(even)::after { width: 63%; }
+[hidden] { display: none !important; }
+@media (max-width: 550px) {
+  main { width: calc(100% - 32px); margin-top: 30px; }
+  h1 { font-size: 30px; }
+  .heading { gap: 10px; }
+  .logo { width: 33px; height: 37px; }
+  header { margin-bottom: 22px; }
+  button.primary { padding: 0 14px; }
+  .row { padding: 10px 6px 10px 16px; gap: 11px; min-height: 68px; }
+  .row span, .tools input { font-size: 16px; }
+  .row .page { width: 22px; }
+  .tools { padding: 4px 6px 4px 14px; }
+  kbd { display: none; }
+  dialog { padding: 22px; }
+}
+</style>
+</head>
+<body>
+<svg width="0" height="0" hidden aria-hidden="true">
+  <symbol id="find" viewBox="0 0 24 24"><circle cx="10.5" cy="10.5" r="7.5"/><path d="m16 16 5 5"/></symbol>
+  <symbol id="page" viewBox="0 0 24 28"><path d="M4 2h10l7 7v15a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2Z"/><path d="M14 2v7h7M7 14h9M7 19h6"/></symbol>
+  <symbol id="trash" viewBox="0 0 24 24"><path d="M3 6h18M9 6V3h6v3M6 6l1 14a1 1 0 0 0 1 1h8a1 1 0 0 0 1-1l1-14M10 10v7m4-7v7"/></symbol>
+  <symbol id="close" viewBox="0 0 24 24"><path d="m6 6 12 12M18 6 6 18"/></symbol>
+  <symbol id="warning-icon" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="M12 7v6m0 3v.1"/></symbol>
+</svg>
+<main>
+  <header>
+    <div class="heading">
+      <svg viewBox="0 0 46 48" aria-hidden="true" class="logo">
+        <g transform="rotate(-8 23 24)" stroke="none">
+          <rect x="6" y="4" width="35" height="40" rx="7" fill="#5144c4"/>
+          <path d="M12 4h3v40h-3z" fill="#312882"/>
+          <path d="M19 16h15m-15 6h11" stroke="white" stroke-width="2.6"/>
+          <path d="M29 4h7v12l-3.5-3L29 16Z" fill="#ffcc67"/>
+        </g>
+      </svg>
+      <h1>Notes</h1>
+    </div>
+    <button class="primary" id="add">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M12 5v14"/></svg>
+      New note
+    </button>
+  </header>
+  <div role="search" class="tools">
+    <svg aria-hidden="true"><use href="#find"/></svg>
+    <input id="search" aria-label="Search titles" placeholder="Search titles" autocomplete="off" spellcheck="false">
+    <kbd id="shortcut" aria-hidden="true">/</kbd>
+    <button id="clear" class="icon" aria-label="Clear search" hidden><svg aria-hidden="true"><use href="#close"/></svg></button>
+  </div>
+  <section aria-labelledby="heading">
+    <div class="notice"><span id="notice" role="status"></span><button id="show-all" hidden>Show all</button></div>
+    <div class="bar"><h2 id="heading">All notes</h2><span id="count" role="status"></span></div>
+    <div id="sheet" class="sheet"></div>
+  </section>
+</main>
+<dialog id="editor" aria-labelledby="dialog-title">
+  <form id="form">
+    <h2 id="dialog-title">New note</h2>
+    <div id="fields">
+      <label for="title">Title</label><input id="title" autocomplete="off" aria-describedby="warning">
+    </div>
+    <p id="confirm" hidden></p>
+    <div id="warning" role="alert"></div>
+    <div class="actions">
+      <button id="cancel" type="button">Cancel</button>
+      <button id="save" class="primary">Add note</button>
+    </div>
+  </form>
+</dialog>
+<script>
+const el = id => document.getElementById(id);
+const search = el("search");
+const sheet = el("sheet");
+const count = el("count");
+const dialog = el("editor");
+const title = el("title");
+const save = el("save");
+const cancel = el("cancel");
+const warning = el("warning");
+const api = "/api/notes";
+const query = () => search.value.trim().toLowerCase();
+// Match server.mjs. Braille Pattern Blank is a symbol, so exclude it explicitly.
+const hasTitleContent = value => /[^\s\p{Cc}\p{Cf}\p{Default_Ignorable_Code_Point}\u2800]/u.test(value);
+
+let readVersion = 0;
+let searchTimer;
+let deleteTarget;
+let addAttempt;
+let submitting = false;
+
+function button(text, action) {
+  const control = document.createElement("button");
+  control.textContent = text;
+  control.onclick = action;
+  return control;
+}
+
+function icon(name) {
+  const namespace = "http://www.w3.org/2000/svg";
+  const svg = document.createElementNS(namespace, "svg");
+  const use = document.createElementNS(namespace, "use");
+  svg.setAttribute("aria-hidden", "true");
+  svg.setAttribute("class", name);
+  use.setAttribute("href", "#" + name);
+  svg.append(use);
+  return svg;
+}
+
+function showNotice(text = "", hiddenNote = false) {
+  el("notice").textContent = text;
+  el("show-all").hidden = !hiddenNote;
+}
+
+function clearSearch() {
+  search.value = "";
+  search.focus();
+  updateSearch();
+}
+
+function empty(symbol, heading, details, action, run) {
+  const box = document.createElement("div");
+  const name = document.createElement("h2");
+  const message = document.createElement("p");
+  box.className = "empty";
+  name.textContent = heading;
+  message.textContent = details;
+  box.append(icon(symbol), name, message, button(action, run));
+  sheet.append(box);
+}
+
+function highlight(label, text, q) {
+  const lower = text.toLowerCase();
+  const match = q ? lower.indexOf(q) : -1;
+  if (match < 0) {
+    label.textContent = text;
+    return;
+  }
+
+  let start = match;
+  let end = match + q.length;
+  // Lowercasing can expand a character. Translate its offsets back to the title.
+  if (lower.length !== text.length) {
+    let offset = 0;
+    let index = 0;
+    for (const character of text) {
+      const next = offset + character.toLowerCase().length;
+      if (offset <= match && match < next) start = index;
+      index += character.length;
+      if (offset < end && end <= next) {
+        end = index;
+        break;
+      }
+      offset = next;
+    }
+  }
+  const mark = document.createElement("mark");
+  mark.textContent = text.slice(start, end);
+  label.append(text.slice(0, start), mark, text.slice(end));
+}
+
+function accessibleTitle(title) {
+  // Accessible names and descriptions fold whitespace and drop some characters.
+  // Escape literal annotations in the same pass so generated ones stay distinct.
+  const tokens = /\((?=(?:literal )*(?:\d+ spaces|U\+[\dA-F]{4})\))| {2,}|[^\S ]|[\u200B\u00AD]/g;
+  return title.replace(tokens, token => {
+    if (token === "(") return "(literal ";
+    if (token.startsWith(" ")) return " (" + token.length + " spaces) ";
+    return "(U+" + token.charCodeAt(0).toString(16).toUpperCase().padStart(4, "0") + ")";
+  });
+}
+
+function deleteLabel(title) {
+  return "Delete " + accessibleTitle(title);
+}
+
+function deletionMessage(title) {
+  return "“" + title + "” will be permanently deleted.";
+}
+
+function renderNotes(notes, total, q) {
+  const size = notes.length;
+  if (!q) count.textContent = size + (size === 1 ? " note" : " notes");
+  else if (total === null) count.textContent = size + (size === 1 ? " match" : " matches");
+  else count.textContent = size + " of " + total + " notes";
+
+  if (total === 0) {
+    empty("page", "No notes yet", "Add your first note to get started.", "Create a note", () => edit());
+    return;
+  }
+  if (!size) {
+    empty("find", "No matches", "No titles contain “" + search.value.trim() + "”.", "Show all notes", clearSearch);
+    return;
+  }
+  const list = document.createElement("ul");
+  list.setAttribute("role", "list");
+  for (const note of notes) {
+    const row = document.createElement("li");
+    const label = document.createElement("span");
+    const remove = button("", () => edit(note));
+    row.className = "row";
+    remove.className = "icon remove";
+    remove.setAttribute("aria-label", deleteLabel(note.title));
+    remove.title = "Delete note";
+    remove.append(icon("trash"));
+    highlight(label, note.title, q);
+    row.append(icon("page"), label, remove);
+    list.append(row);
+  }
+  sheet.append(list);
+}
+
+function loadNotes(delay = 0) {
+  const version = ++readVersion;
+  const q = query();
+  clearTimeout(searchTimer);
+  el("heading").textContent = q ? "Search results" : "All notes";
+  el("clear").hidden = !search.value;
+  el("shortcut").hidden = !!search.value;
+  if (sheet.contains(document.activeElement)) search.focus();
+  sheet.replaceChildren();
+  sheet.setAttribute("aria-busy", "true");
+  count.textContent = q ? "Searching…" : "Loading notes…";
+  for (let row = 0; row < 3; row++) {
+    const placeholder = document.createElement("div");
+    placeholder.className = "placeholder";
+    placeholder.setAttribute("aria-hidden", "true");
+    sheet.append(placeholder);
+  }
+  searchTimer = setTimeout(() => readNotes(version, q), delay);
+}
+
+async function readNotes(version, q) {
+  try {
+    const url = q ? api + "?" + new URLSearchParams({ q }) : api;
+    const response = await fetch(url, { cache: "no-store" });
+    if (!response.ok) throw new Error("Read failed");
+    const notes = await response.json();
+    if (version !== readVersion) return;
+    const header = response.headers.get("X-Total-Count");
+    const total = q ? (header === null ? null : Number(header)) : notes.length;
+    sheet.replaceChildren();
+    renderNotes(notes, total, q);
+  } catch {
+    if (version !== readVersion) return;
+    sheet.replaceChildren();
+    count.textContent = q ? "Search failed" : "Load failed";
+    const details = q ? "Your search is still here. Try again." : "Try loading your notes again.";
+    empty("warning-icon", "Couldn’t load notes", details, "Retry", () => {
+      search.focus();
+      loadNotes();
+    });
+  } finally {
+    if (version === readVersion) sheet.removeAttribute("aria-busy");
+  }
+}
+
+function updateSearch() {
+  showNotice();
+  loadNotes(query() ? 180 : 0);
+}
+
+function edit(note = null) {
+  deleteTarget = note;
+  addAttempt = null;
+  el("dialog-title").textContent = note ? "Delete note?" : "New note";
+  el("fields").hidden = !!note;
+  el("confirm").hidden = !note;
+  el("confirm").textContent = note ? deletionMessage(note.title) : "";
+  if (note) dialog.setAttribute("aria-description", deletionMessage(accessibleTitle(note.title)));
+  else dialog.removeAttribute("aria-description");
+  warning.textContent = "";
+  title.value = "";
+  title.readOnly = false;
+  title.removeAttribute("aria-invalid");
+  save.textContent = note ? "Delete note" : "Add note";
+  save.className = note ? "danger" : "primary";
+  dialog.showModal();
+  (note ? cancel : title).focus();
+}
+
+function setSubmitting(active) {
+  submitting = active;
+  cancel.disabled = active;
+  save.setAttribute("aria-disabled", String(active));
+}
+
+function dismissEditor() {
+  dialog.close();
+  if (document.activeElement === document.body) search.focus();
+}
+
+function finishMutation(message, created = null) {
+  dialog.close();
+  search.focus();
+  const hiddenNote = created && !created.title.toLowerCase().includes(query());
+  showNotice(hiddenNote ? "Note added outside this search." : message, hiddenNote);
+  loadNotes();
+}
+
+async function submit(event) {
+  event.preventDefault();
+  if (!dialog.open || submitting) return;
+
+  const target = deleteTarget;
+  if (!target && !addAttempt) {
+    const value = title.value.trim();
+    if (!hasTitleContent(value)) {
+      warning.textContent = "Enter a title.";
+      title.setAttribute("aria-invalid", "true");
+      title.focus();
+      return;
+    }
+    addAttempt = { key: crypto.randomUUID(), title: value };
+  }
+
+  warning.textContent = "";
+  title.readOnly = true;
+  setSubmitting(true);
+  save.textContent = target ? "Deleting…" : "Saving…";
+  save.focus();
+  try {
+    if (target) {
+      const response = await fetch(api + "/" + encodeURIComponent(target.id), { method: "DELETE" });
+      if (response.status === 404 || response.status === 410) {
+        finishMutation("This note is already gone.");
+      } else if (response.ok) {
+        finishMutation("Note deleted.");
+      } else {
+        throw new Error("Delete failed");
+      }
+    } else {
+      const response = await fetch(api, {
+        method: "POST",
+        headers: { "Content-Type": "application/json", "Idempotency-Key": addAttempt.key },
+        body: JSON.stringify({ title: addAttempt.title })
+      });
+      if (response.status === 409 || response.status === 410) {
+        warning.textContent = response.status === 409
+          ? "This save conflicts with a previous request. Your title is still here."
+          : "The original note was deleted. Your title is still here.";
+        addAttempt = null;
+        title.readOnly = false;
+        save.textContent = "Save as new note";
+        loadNotes();
+        return;
+      }
+      if (response.status !== 201) throw new Error("Save failed");
+      const created = await response.json();
+      if (created?.id == null || typeof created.title !== "string") throw new Error("Save was not confirmed");
+      finishMutation("Note added.", created);
+    }
+  } catch {
+    warning.textContent = target
+      ? "Couldn’t confirm this deletion. Retry to check the same note."
+      : "Couldn’t confirm this save. Retry to check the same request.";
+    save.textContent = "Retry";
+  } finally {
+    setSubmitting(false);
+  }
+}
+
+el("add").onclick = () => edit();
+el("clear").onclick = clearSearch;
+el("show-all").onclick = clearSearch;
+cancel.onclick = dismissEditor;
+dialog.addEventListener("cancel", event => {
+  event.preventDefault();
+  if (!submitting) dismissEditor();
+});
+el("form").onsubmit = submit;
+title.oninput = () => {
+  if (title.hasAttribute("aria-invalid")) {
+    title.removeAttribute("aria-invalid");
+    warning.textContent = "";
+  }
+};
+search.oninput = updateSearch;
+document.addEventListener("keydown", event => {
+  if (dialog.open || event.ctrlKey || event.altKey || event.metaKey) return;
+  if (event.key === "/" && document.activeElement !== search) {
+    event.preventDefault();
+    search.focus();
+  }
+  if (event.key === "Escape" && document.activeElement === search) clearSearch();
+});
+loadNotes();
+</script>
+</body>
+</html>
