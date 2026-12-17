@@ -1,0 +1,23 @@
+{"target": ".engine/mocks/notes-search/v1/index.html?state=default", "width": 1440, "red": [], "amber": [], "shot": "proof/index.html-state-default-1440.png"}
+{"target": ".engine/mocks/notes-search/v1/index.html?state=default", "width": 390, "red": [], "amber": [], "shot": "proof/index.html-state-default-390.png"}
+{"target": ".engine/mocks/notes-search/v1/index.html?state=filtered", "width": 1440, "red": [], "amber": [], "shot": "proof/index.html-state-filtered-1440.png"}
+{"target": ".engine/mocks/notes-search/v1/index.html?state=filtered", "width": 390, "red": [], "amber": [], "shot": "proof/index.html-state-filtered-390.png"}
+{"target": ".engine/mocks/notes-search/v1/index.html?state=none", "width": 1440, "red": [], "amber": [], "shot": "proof/index.html-state-none-1440.png"}
+{"target": ".engine/mocks/notes-search/v1/index.html?state=none", "width": 390, "red": [], "amber": [], "shot": "proof/index.html-state-none-390.png"}
+{"target": ".engine/mocks/notes-search/v1/index.html?state=empty", "width": 1440, "red": [], "amber": [], "shot": "proof/index.html-state-empty-1440.png"}
+{"target": ".engine/mocks/notes-search/v1/index.html?state=empty", "width": 390, "red": [], "amber": [], "shot": "proof/index.html-state-empty-390.png"}
+{"target": ".engine/mocks/notes-search/v1/index.html?state=loading", "width": 1440, "red": [], "amber": [], "shot": "proof/index.html-state-loading-1440.png"}
+{"target": ".engine/mocks/notes-search/v1/index.html?state=loading", "width": 390, "red": [], "amber": [], "shot": "proof/index.html-state-loading-390.png"}
+{"target": ".engine/mocks/notes-search/v1/index.html?state=error", "width": 1440, "red": [], "amber": [], "shot": "proof/index.html-state-error-1440.png"}
+{"target": ".engine/mocks/notes-search/v1/index.html?state=error", "width": 390, "red": [], "amber": [], "shot": "proof/index.html-state-error-390.png"}
+{"target": ".engine/mocks/notes-search/v1/index.html?state=worst", "width": 1440, "red": [], "amber": [], "shot": "proof/index.html-state-worst-1440.png"}
+{"target": ".engine/mocks/notes-search/v1/index.html?state=worst", "width": 390, "red": [], "amber": [], "shot": "proof/index.html-state-worst-390.png"}
+{"target": ".engine/mocks/notes-search/v1/index.html?state=add", "width": 1440, "red": [], "amber": [], "shot": "proof/index.html-state-add-1440.png"}
+{"target": ".engine/mocks/notes-search/v1/index.html?state=add", "width": 390, "red": [], "amber": [], "shot": "proof/index.html-state-add-390.png"}
+{"target": ".engine/mocks/notes-search/v1/index.html?state=delete", "width": 1440, "red": [], "amber": [], "shot": "proof/index.html-state-delete-1440.png"}
+{"target": ".engine/mocks/notes-search/v1/index.html?state=delete", "width": 390, "red": [], "amber": [], "shot": "proof/index.html-state-delete-390.png"}
+{"target": ".engine/mocks/notes-search/v1/index.html?state=invalid", "width": 1440, "red": [], "amber": [], "shot": "proof/index.html-state-invalid-1440.png"}
+{"target": ".engine/mocks/notes-search/v1/index.html?state=invalid", "width": 390, "red": [], "amber": [], "shot": "proof/index.html-state-invalid-390.png"}
+{"target": ".engine/mocks/notes-search/v1/index.html?state=success", "width": 1440, "red": [], "amber": [], "shot": "proof/index.html-state-success-1440.png"}
+{"target": ".engine/mocks/notes-search/v1/index.html?state=success", "width": 390, "red": [], "amber": [], "shot": "proof/index.html-state-success-390.png"}
+{"ok": true, "red": 0, "amber": 0, "targets": 11, "widths": [1440, 390]}
